@@ -1,0 +1,7 @@
+{
+  "name": "OllMark Templating (POC)",
+  "code": "plugin.js",
+  "ui": "index.html",
+  "icon": "icon.svg",
+  "permissions": ["content:read", "content:write", "ui"]
+}

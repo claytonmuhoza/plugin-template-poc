@@ -1,0 +1,36 @@
+services:
+  # Microservice Spring Boot
+  backend:
+    build:
+      context: ./ollmark-template-microservice
+      target: development
+    container_name: ollmark-backend
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./ollmark-template-microservice:/app
+      - ~/.m2:/root/.m2
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+    networks:
+      - ollmark-network
+
+  # Frontend Angular
+  frontend:
+    build:
+      context: ./ollmark-template-plugin
+      target: development
+    container_name: ollmark-frontend
+    ports:
+      - "4200:4200"
+    volumes:
+      - ./ollmark-template-plugin:/app
+      - /app/node_modules
+    networks:
+      - ollmark-network
+    depends_on:
+      - backend
+
+networks:
+  ollmark-network:
+    driver: bridge

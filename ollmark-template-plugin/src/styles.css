@@ -1,0 +1,8 @@
+/* You can add global styles to this file, and also import other style files */
+@import '@penpot/plugin-styles/styles.css';
+/* Mode clair (par défaut) */
+body {
+  color: #FFF;
+  margin: 0;
+  height: 100vh;
+}
